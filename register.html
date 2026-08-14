@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth card">
+<h1>Create account</h1><p class="muted">Your account is stored locally in SQLite.</p>
+<form method="post">
+<label>Username<input name="username" minlength="3" required></label>
+<label>Password<input name="password" type="password" minlength="4" required></label>
+<button class="btn primary">Register</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

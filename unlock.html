@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Protected File{% endblock %}
+{% block content %}<section class="auth card">
+<h1>🔒 Password Protected</h1><p>File: <b>{{ file.original_name }}</b></p>
+<form method="post"><label>File password<input name="password" type="password" required autofocus></label><button class="btn primary">Unlock & Download</button></form>
+</section>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth card">
+<h1>Welcome back</h1><p class="muted">Login to your local FileShare.</p>
+<form method="post">
+<label>Username<input name="username" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn primary">Login</button>
+</form>
+<p>New user? <a href="{{ url_for('register') }}">Create account</a></p>
+</section>
+{% endblock %}

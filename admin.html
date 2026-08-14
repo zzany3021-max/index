@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>🛡️ Admin Panel</h1>
+<div class="stats"><div class="stat"><b>{{ totals.users }}</b><span>Users</span></div><div class="stat"><b>{{ totals.files }}</b><span>Files</span></div><div class="stat"><b>{{ totals.downloads }}</b><span>Downloads</span></div></div>
+<section class="card"><h2>Users</h2><div class="table-wrap"><table><tr><th>ID</th><th>Username</th><th>Role</th><th>Created</th><th>Action</th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ "Admin" if u.is_admin else "User" }}</td><td>{{ u.created_at }}</td><td>{% if u.id != current_user.id %}<form method="post" action="{{ url_for('admin_delete_user', user_id=u.id) }}" onsubmit="return confirm('Delete user and their files?')"><button class="btn small danger">Delete</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div></section>
+<section class="card"><h2>All Files</h2><div class="table-wrap"><table><tr><th>File</th><th>Owner</th><th>Downloads</th><th>Action</th></tr>
+{% for f in files %}<tr><td>{{ f.original_name }}</td><td>{{ f.owner }}</td><td>{{ f.downloads }}</td><td><form method="post" action="{{ url_for('admin_delete_file', file_id=f.id) }}" onsubmit="return confirm('Delete file?')"><button class="btn small danger">Delete</button></form></td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}
